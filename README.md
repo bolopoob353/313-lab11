@@ -60,9 +60,7 @@ PIT: >> Generated 63 mutations Killed 17 (27%), Test strength 27% — гарал
 
 Line Coverage бүх хэмжилтэд 25/25 (100%) хэвээр байсан, өөрөөр хэлбэл тестийг сайжруулахад хамралт өөрчлөгдөөгүй, харин mutation score 27% → 71% → 100% өссөн.
 
-Эцсийн PIT тайлан:
 
-![PIT final](images/pit-final.png)
  
 ## C. Гар мутант
 **Гар мутант.** `scholarship()` доторх `gpa >= 3.8`-г `gpa > 3.8` болгосон. Гаралт: `results/mvn-test-manual-mutant.txt`.
