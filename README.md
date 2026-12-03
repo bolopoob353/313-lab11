@@ -34,7 +34,16 @@ PIT: >> Generated 63 mutations Killed 17 (27%), Test strength 27% — гарал
 |24(4)|мөр 23-тай ижил төрлүүд (>=80, "B")|Тест дутуу: ижил шалтгаан.|(80)="B", (79.99)="C"|
 |25(4)|мөр 23-тай ижил төрлүүд (>=70, "C")|Тест дутуу |(70)="C", (69.99)="D"|
 |26(4)|мөр 23-тай ижил төрлүүд (>=60, "D")|Тест дутуу |(60)="D", (59.99)="F"|
- 
+|27(1)|replaced return value with "" | Тест дутуу: "F" буцаах эсэхийг шалгаагүй, зөвхөн null биш гэдгийг шалгасан.| assertEquals("F", ...) |
+|36(1) | Changed switch default to be first case |Тест дутуу: F дүн "A"-ийн салаанд орвол голч 4 оноо нэмэгдэнэ, gpa(40)-ийг зөвхөн 0-4 мужаар шалгасан тул мэдэгдээгүй.| gpa({30})=0.0|
+|38(1)| Replaced double addition with subtraction (B: += 3) | Тест дутуу: {95,85} дээр (4-3)/2=0.5 нь мужид багтаж алдаа үл мэдэгдэв.|gpa({85})=3.0|
+|40(1)| Replaced double addition with subtraction (D: += 1)|Тест дутуу: ижил шалтгаан.|gpa({65})=1.0|
+|44(1)| replaced double return with 0.0| Тест дутуу: 0.0 нь мужид багтах тул утга шалгаагүй.|assertEquals(3.5, gpa({95,85}), 1e-9) |
+|48(3)| changed conditional boundary (×2); removed conditional - replaced comparison check with true|Тест дутуу: gpa=0, credits=0 хүчинтэй утга, мөн сөрөг gpa-г тестлээгүй.| scholarship(0,0,false)=0, (-0.1,...) алдаа|
+|51(2)| removed conditional - replaced equality check with false / true|Тест дутуу: зөрчилтэй бол 0 гарах тул бодит зан төлөв өөрчлөгдөнө, тест зөвхөн 0..100 мужийг шалгасан.|(4.0,20,true)=0 ба (4.0,20,false)=100|
+|52(7)|changed conditional boundary (×2); replaced comparison check with false (×2) / true (×2); replaced int return with 0| Тест дутуу: 100-ыг 0 болгох ч, заагийн утга өөрчлөх ч мужийн шалгалтад баригдахгүй.|(3.8,15)=100, (3.8,14)=70, (3.79,15)=70|
+|53(7)|мөр 52-той ижил төрлүүд (gpa>=3.4, credits>=12, 70)| Тест дутуу: ижил шалтгаан.| (3.4,12)=70, (3.4,11)=50, (3.39,12)=50|
+|54(4)| changed conditional boundary; replaced comparison check with false / true; replaced int return with 0| Тест дутуу: ижил шалтгаан. | (3.0,0)=50, (2.99,20)=0|
  
  
 
